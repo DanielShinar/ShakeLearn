@@ -1,0 +1,35 @@
+Its gonna be split into:
+
+
+Suprvised learning -
+	1. AdaBoost
+	2. Decision Tree
+	3. Random Forest
+	4. KNN
+	Regrassion - 
+		1. Linear Regression - Normal equations
+		2. Linear Regression - gradient descent
+		3. SVR
+	Classification - 
+		1. Stochastic Gradient Descent
+		2. naive bayes
+		3. SVM + kernal
+		4. Logistic regression
+		
+
+Unsupervised Learning - 
+	clustering - 
+		1. K-means
+		2. PCA
+		3. SVD
+		4. ICA
+
+
+Deep learning (this one is wierd)  -
+this one youll create a classs with diffrent layers.
+	1. backpropagation
+	2. RELu
+	3. Convolution
+
+
+* maybe Reinforcmet learning - 
