@@ -27,9 +27,11 @@ Unsupervised Learning -
 
 Deep learning (this one is wierd)  -
 this one youll create a classs with diffrent layers.
-	1. backpropagation
-	2. RELu
-	3. Convolution
-
+	1. RELu
+	2. Convolution
+	3. fully connected
+for each layer create a class that is responsible for own backpropagation
+LOSS: 
+	1. cross entropy
 
 * maybe Reinforcmet learning - 
