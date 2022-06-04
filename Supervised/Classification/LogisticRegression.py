@@ -1,5 +1,5 @@
 import numpy as np
-
+from Utility.utility import add_bias
 
 class LogisticRegression:
     
@@ -9,12 +9,6 @@ class LogisticRegression:
         self.n_iters = n_iters
         self.weights = None
         self.change = None
-        
-    def _normalize(self, X):
-        m, n = X.shape
-        for i in range(n):
-            X = (X - X.mean(axis=0))/X.std(axis=0)
-        return X
         
     def _get_loglikelihood(self, y, pred_y):
         # used for loss
@@ -42,8 +36,8 @@ class LogisticRegression:
     def fit(self, X, y, loss=False, loss_freq=10):
         show_loss = self.n_iters / loss_freq
         
-        X = self._normalize(X)
-        X = np.c_[X, np.ones_like(y)]
+        X = add_bias(X)
+        
         self.n_samples, self.n_features = X.shape
         self._init_params()
         
@@ -55,9 +49,7 @@ class LogisticRegression:
                 print(f"Epoch: {epoch}, Loss: {self._get_loglikelihood(y, pred_y)}")
             
     def predict(self, X):
-        X_samples =  X.shape[0]
-        X = self._normalize(X)
-        X = np.c_[X, np.ones(X_samples)]
+        X = add_bias(X)
         
         pred_y = self._get_prediction(X)
         y_class = [1 if p >= 0.5 else 0 for p in pred_y]

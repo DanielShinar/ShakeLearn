@@ -5,16 +5,16 @@ Suprvised learning -
 	1. AdaBoost
 	2. Decision Tree
 	3. Random Forest
-	4. KNN
+	4. KNN - done
+	5. XGBoost 
 	Regrassion - 
-		1. Linear Regression - Normal equations
-		2. Linear Regression - gradient descent
-		3. SVR
+		1. Linear Regression - done
+		2. SVR
 	Classification - 
 		1. Stochastic Gradient Descent
 		2. naive bayes
-		3. SVM + kernal
-		4. Logistic regression
+		3. SVM + kernal - done
+		4. Logistic regression - done
 		
 
 Unsupervised Learning - 

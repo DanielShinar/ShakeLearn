@@ -1,23 +1,21 @@
-from Supervised.Classification.LogisticRegression import LogisticRegression
-import numpy as np
+from Utility.utility import accuracy
+from Utility.utility import standardize
 
-from sklearn.linear_model import LogisticRegression as lg
 from sklearn.model_selection import train_test_split as tts 
-from sklearn.datasets import load_iris
+from sklearn.datasets import load_breast_cancer as load_data
+
+from Supervised.DecisionTree import DecisionTree
+from sklearn.tree import DecisionTreeClassifier
 
 
-def accuracy(y_true, y_pred):
-    accuracy = np.sum(y_true==y_pred) / len(y_true)
-    return accuracy
+my_data = load_data()
+X, y = my_data.data, my_data.target
+X = standardize(X)
 
-my_iris = load_iris()
-X = my_iris["data"][:,:2]
-y = np.array([1 if x==0 else 0 for x in my_iris["target"]])
+X_train, X_test, y_train, y_test = tts(X, y, test_size=0.2)
 
-X_train, X_test, y_train, y_test = tts(X, y, test_size=0.2, random_state=1)
-
-mine = LogisticRegression(n_iters=100)
-skler = lg(max_iter=100)
+mine = DecisionTree(max_depth=10, criterion="gini")
+skler = DecisionTreeClassifier(max_depth=10, criterion="gini")
 
 mine.fit(X_train, y_train)
 skler.fit(X_train, y_train)
