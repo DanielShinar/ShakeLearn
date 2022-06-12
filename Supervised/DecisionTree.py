@@ -61,7 +61,8 @@ class DecisionTree:
         return parent_loss - child_loss
 
     def _best_split(self, X, y, features):
-        split = {'score':- 1, 'feat': None, 'thresh': None}
+        # SUPER SLOW !!!!!!!!!!!!!!!!!
+        split = {'score': np.NINF, 'feat': None, 'thresh': None}
 
         for feat in features:
             X_feat = X[:, feat]
@@ -73,8 +74,7 @@ class DecisionTree:
                     split['score'] = score
                     split['feat'] = feat
                     split['thresh'] = thresh
-                
-
+                 
         return split['feat'], split['thresh']
     
     def _build_tree(self, X, y, depth=0):

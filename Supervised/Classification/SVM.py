@@ -1,12 +1,15 @@
 import numpy as np
-
+from Utility.utility import add_bias
+from Utility.utility import standardize
 
 class SVM:
-    def __init__(self, learning_rate=1e-3, lambda_param=1e-2, n_iters=1000):
+    def __init__(self, learning_rate=1e-3, lambda_param=1e-2, n_iters=1000, momentum=0.0):
         self.lr = learning_rate
         self.lambda_param = lambda_param
         self.n_iters = n_iters
         self.w = None
+        self.momentum = momentum
+        self.change = None
 
     def _init_weights(self, X):
         n_features = X.shape[1]
@@ -28,12 +31,16 @@ class SVM:
         return dw
     
     def _update_weights(self, dw):
-        self.w -= self.lr * dw
+        self.change = self.lr * dw + self.momentum * self.change
+        self.w -= self.change
     
     def fit(self, X, y):
+        X = standardize(X)
+        X = add_bias(X)
+        
         self._init_weights(X)
         self.cls_map = self._get_cls_map(y)
-
+        
         for it in range(self.n_iters):
             for idx, x in enumerate(X):
                 constrain = self._satisfy_constraint(x, idx)

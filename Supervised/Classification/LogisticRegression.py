@@ -1,5 +1,7 @@
 import numpy as np
 from Utility.utility import add_bias
+from Utility.utility import standardize
+from Utility.activations import sigmoid as sig
 
 class LogisticRegression:
     
@@ -17,12 +19,11 @@ class LogisticRegression:
     
     def _get_prediction(self, X):
         linear = np.dot(X, self.weights)
-        sigmoid = 1 / (1 + np.exp(-linear))
+        sigmoid = sig(linear)
         return sigmoid
     
     def _init_params(self):
         self.weights = np.zeros(self.n_features)
-        self.change = 0.0
     
     def _update_params(self, dw):
         self.change = self.lr * dw + self.momentum * self.change
@@ -36,6 +37,7 @@ class LogisticRegression:
     def fit(self, X, y, loss=False, loss_freq=10):
         show_loss = self.n_iters / loss_freq
         
+        X = standardize(X)
         X = add_bias(X)
         
         self.n_samples, self.n_features = X.shape

@@ -20,3 +20,18 @@ def add_bias(X):
 def accuracy(y_true, y_pred):
     accuracy = np.sum(y_true==y_pred) / len(y_true)
     return accuracy
+
+def train_test_split(X, y, test_size=0.3, random_state=None):
+    assert len(X) == len(y)
+    
+    n_split = int(len(X)*test_size)
+    np.random.seed(random_state)
+    p = np.random.permutation(len(X))
+    
+    p_test = p[:n_split]
+    p_train = p[n_split:]
+    
+    X_train, y_train = X[p_train], y[p_train]
+    X_test, y_test = X[p_test], y[p_test]
+    
+    return X_train, X_test, y_train, y_test

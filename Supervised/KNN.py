@@ -1,4 +1,5 @@
 import numpy as np
+from Utility.utility import standardize
 
 
 class knn:
@@ -17,7 +18,7 @@ class knn:
         return np.argmax(verdict)
     
     def fit(self, X_, y_):
-        self.X = X_
+        self.X = standardize(X_)
         self.y = y_
     
     def predict(self, X):

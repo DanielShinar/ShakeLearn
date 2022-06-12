@@ -1,5 +1,6 @@
 import numpy as np
 from Utility.utility import add_bias
+from Utility.utility import standardize
 
 class LinearRegression:
     def __init__(self, learning_rate=1e-3, n_iters=1000, momentum=0.0):
@@ -14,7 +15,6 @@ class LinearRegression:
     
     def _init_params(self):
         self.weights = np.zeros(self.n_features)
-        self.change = 0.0
     
     def _update_params(self, dw):
         self.change = self.lr * dw + self.momentum * self.change
@@ -26,6 +26,7 @@ class LinearRegression:
         return dw
     
     def fit(self, X, y):
+        X = standardize(X)
         X = add_bias(X)
         
         self.n_samples, self.n_features = X.shape
